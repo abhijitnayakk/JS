@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit and Remove Elements</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    <ul class="language">
+        <li>C</li>
+        <li>CPP</li>
+    </ul>
+</body>
+<script>
+    // add element
+    const addElement = (langName) => {
+        const li = document.createElement('li')
+        li.innerHTML = `${langName}`
+        document.querySelector('.language').appendChild(li)
+    }
+    addElement("JavaSCript");
+
+    const addElementOptimized = (langName) => {
+            const li = document.createElement('li')
+            li.appendChild(document.createTextNode(langName))
+            document.querySelector('.language').appendChild(li)
+    }
+
+    addElementOptimized("TypeScript")
+
+    //editElement
+    const firstLang = document.querySelector("li:nth-child(1)")
+    firstLang.innerHTML = "Rust"
+
+    const secondChild = document.querySelector("li:nth-child(2)")
+    const newEle = document.createElement('li')
+    newEle.textContent = "Changed"
+    secondChild.replaceWith(newEle)
+
+    const lastChild = document.querySelector("li:last-child")
+    lastChild.outerHTML= '<li>OuterHTML Changed<li>'
+
+    // removeElement
+    const eleToRemove = document.querySelector('li:first-child')
+    eleToRemove.remove()
+</script>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    
+</body>
+
+<script>
+    const div = document.createElement('div')
+        console.log(div);
+
+    div.className = "main"
+    div.id = "abhi"
+    div.setAttribute("title", "havingFun")
+    div.style.backgroundColor = "green"
+    div.style.padding = "10px"
+
+    div.innerText = "Hi, Abhi"
+    // so there is a arguement that above will first go and fetch the innerText and then changes it so
+    // it is not a optimized way, (round trip)
+
+    const addText = document.createTextNode("Chai aur code")
+    div.appendChild(addText)
+    // but for the above also there is arguement that we have to first create a Text Node and then
+    // we have to append it.. so there is always a fight of optimization
+</script>
+</html>

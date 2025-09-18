@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setInterval</title>
+</head>
+<body>
+    <h1>Chai aur Javascript</h1>
+    <button id="stop">Stop</button>
+    <button id="start">Start</button>
+
+</body>
+<script>
+    const changeheading = (str) => {
+        document.querySelector('h1').innerHTML = 'Changed'
+        console.log(str)
+    }   
+    
+    let setIntervalFun;
+
+    document.querySelector('#stop').addEventListener('click', () => {
+        clearInterval(setIntervalFun)
+        console.log("Stopped")
+    })
+    document.querySelector('#start').addEventListener('click', () => {
+        setIntervalFun = setInterval(changeheading, 2000, "hi")
+    })
+</script>
+</html>

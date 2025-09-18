@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Change BG</title>
+</head>
+<body class="bg">
+    <h1>BG CHANGER</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+    const colorChange = () => {
+        const hex = "0123456789ABCDEF"
+        let color = "#"
+        for(let i=0; i<6; i++){
+            color += hex[Math.floor(Math.random() * 16)]
+        }
+        document.querySelector('.bg').style.backgroundColor = color
+    }
+    let interval;
+
+    document.querySelector('#start').addEventListener('click', () => {
+        if(!interval)
+        interval = setInterval(colorChange, 1000)
+    })
+    document.querySelector('#stop').addEventListener('click', () => {
+        clearInterval(interval)
+        interval = null;
+    })
+</script>
+</html>
